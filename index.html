@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'self';">
+  <title>Payment Ops Interview Lab — Interactive Free Sample Case</title>
+  <meta name="description" content="Practice real-world payout reconciliation, refund timing, and chargeback cases before your US/UK Payments Operations, Merchant Support, or Reconciliation Analyst interview.">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">PO</span>
+        <span class="brand-text">
+          <strong>Payment Ops Interview Lab</strong>
+          <span class="brand-sub">by Vela Micro-Studio</span>
+        </span>
+      </a>
+      <nav class="topbar-nav" aria-label="Primary navigation">
+        <a class="topbar-link" href="#free-case">Free Case Lab</a>
+        <a class="topbar-link" href="#full-pack">$19 Full 3-Case Pack</a>
+        <a class="topbar-link" href="./privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="hero-badge">100% Client-Side &middot; Timed Case Drill</span>
+        <h1>Payment Ops Interview Lab</h1>
+        <p class="hero-subtitle">
+          Practice real-world payout reconciliation, refund timing, and chargeback cases before your US/UK Payments Operations, Merchant Support, or Reconciliation Analyst interview.
+        </p>
+        <p class="disclaimer-banner" role="note">
+          Fictional scenarios. Not affiliated with any employer or payment processor.
+        </p>
+      </div>
+    </section>
+
+    <section id="free-case" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Interactive Free Case: "Where did the missing $50 go?"</h2>
+            <p class="section-desc">
+              Complete the payout math, list your first 3 diagnostic checks, and draft a crisp 2-sentence merchant reply under a 10-minute interview clock.
+            </p>
+          </div>
+          <div class="timer-bar" aria-label="10-minute interview countdown timer">
+            <span id="timer-display" class="timer-display" aria-live="off">10:00</span>
+            <span id="timer-status" class="timer-status" aria-live="polite">Ready</span>
+            <div class="timer-controls">
+              <button type="button" id="timer-start" class="btn btn-primary btn-sm">Start</button>
+              <button type="button" id="timer-pause" class="btn btn-secondary btn-sm">Pause</button>
+              <button type="button" id="timer-reset" class="btn btn-secondary btn-sm">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <article class="card">
+          <h3>Case Brief &amp; Source Numbers</h3>
+          <p class="section-desc">
+            A mid-market merchant escalates a payout ticket: they expected <strong>$5,490</strong> to hit their bank account, but their bank statement shows only <strong>$5,440</strong> settled for this payout batch.
+          </p>
+
+          <div class="scenario-grid">
+            <div class="ledger-box">
+              <h4>Processor Payout Report (Same Batch)</h4>
+              <table class="ledger-table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Captured Volume</th>
+                    <td class="val-positive">$6,400.00</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Refunded</th>
+                    <td class="val-deduction">-$425.00</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Processing Fees</th>
+                    <td class="val-deduction">-$185.00</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Held in Reserve (Same Batch)</th>
+                    <td class="val-deduction">-$300.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="ledger-box">
+              <h4>Bank Settlement vs. Merchant Claim</h4>
+              <table class="ledger-table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Merchant Expected Payout</th>
+                    <td class="val-highlight">$5,490.00</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Bank Statement Settled</th>
+                    <td class="val-highlight">$5,440.00</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Payout Currency</th>
+                    <td>USD (Domestic / Wire TBD)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Ticket Priority</th>
+                    <td>High &mdash; First-Response SLA</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p class="scenario-prompt">
+            <strong>Your Interview Task:</strong> (1) Verify the expected net payout and unexplained gap, (2) state your first 3 diagnostic checks without guessing the root cause, and (3) write a calm, two-sentence merchant update.
+          </p>
+        </article>
+
+        <form id="case-form" class="card" novalidate>
+          <div class="form-step">
+            <div class="step-label">
+              <span class="step-num">1</span>
+              <span>Payout Arithmetic Check (Exact USD)</span>
+            </div>
+            <div class="input-row">
+              <div class="field">
+                <label for="expected-payout">Expected Net Payout ($)</label>
+                <input
+                  id="expected-payout"
+                  name="expectedPayout"
+                  type="text"
+                  inputmode="decimal"
+                  class="mono-input"
+                  placeholder="e.g. 5490 or $5,490.00"
+                  autocomplete="off"
+                >
+              </div>
+              <div class="field">
+                <label for="unexplained-gap">Unexplained Gap ($)</label>
+                <input
+                  id="unexplained-gap"
+                  name="unexplainedGap"
+                  type="text"
+                  inputmode="decimal"
+                  class="mono-input"
+                  placeholder="e.g. 50 or $50.00"
+                  autocomplete="off"
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="form-step">
+            <div class="step-label">
+              <span class="step-num">2</span>
+              <span>First 3 Diagnostic Checks (Before Assuming Root Cause)</span>
+            </div>
+            <div class="checks-stack">
+              <div class="field">
+                <label for="check-1">Diagnostic Check #1</label>
+                <input
+                  id="check-1"
+                  name="check1"
+                  type="text"
+                  placeholder="e.g. Match payout ID, settlement date, and currency between processor report and bank statement..."
+                  autocomplete="off"
+                >
+              </div>
+              <div class="field">
+                <label for="check-2">Diagnostic Check #2</label>
+                <input
+                  id="check-2"
+                  name="check2"
+                  type="text"
+                  placeholder="e.g. Check line-item batch adjustments, dispute/account fees, or intermediary bank transfer charges..."
+                  autocomplete="off"
+                >
+              </div>
+              <div class="field">
+                <label for="check-3">Diagnostic Check #3</label>
+                <input
+                  id="check-3"
+                  name="check3"
+                  type="text"
+                  placeholder="e.g. Escalate to Settlement/Treasury Ops with payout ID, bank trace/UTR, and source statements..."
+                  autocomplete="off"
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="form-step">
+            <div class="step-label">
+              <span class="step-num">3</span>
+              <span>Two-Sentence Merchant Reply</span>
+            </div>
+            <div class="field">
+              <label for="merchant-reply">Draft your first merchant response (aim for 2 sentences, max 3)</label>
+              <textarea
+                id="merchant-reply"
+                name="merchantReply"
+                rows="4"
+                placeholder="State what you verified and give a clear update ETA without promising an unverified refund..."
+              ></textarea>
+            </div>
+            <div class="reply-meta">
+              <span>Tip: Confirm verified figures + give a concrete update ETA. Avoid alarmist or premature refund language.</span>
+              <span id="reply-counter" class="reply-counter" aria-live="polite">0 sentences &middot; 0 words</span>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <button type="submit" id="score-btn" class="btn btn-primary">Score My Answer</button>
+            <button type="button" id="reveal-btn" class="btn btn-secondary" aria-expanded="false" aria-controls="model-answer-panel">
+              Reveal Official Model Answer &amp; Hiring Manager Rubric
+            </button>
+          </div>
+        </form>
+
+        <section id="results-panel" class="card results-panel hidden" aria-live="polite">
+          <div class="score-header">
+            <div>
+              <h3>Automated Rubric Evaluation</h3>
+              <p class="section-desc">Scored locally in your browser using exact minor-unit math and hiring-manager signals.</p>
+            </div>
+            <div class="score-badge">
+              <span id="score-value" class="score-number">0</span>
+              <span class="score-max">/ 100</span>
+            </div>
+            <span id="verdict-pill" class="verdict-pill verdict-warn">Pending</span>
+          </div>
+
+          <div id="breakdown-grid" class="breakdown-grid"></div>
+        </section>
+
+        <section id="model-answer-panel" class="card model-answer hidden">
+          <h3>Official Model Answer &amp; Hiring Manager Rubric</h3>
+
+          <div class="rubric-block">
+            <h4>1. Exact Payout Reconciliation (30 pts)</h4>
+            <ul>
+              <li><strong>Expected Net Payout:</strong> <code>$6,400.00 - $425.00 - $185.00 - $300.00 = $5,490.00</code></li>
+              <li><strong>Bank Deposit Received:</strong> <code>$5,440.00</code></li>
+              <li><strong>Unexplained Gap:</strong> <code>$5,490.00 - $5,440.00 = $50.00</code> (exact, confirmed discrepancy requiring investigation).</li>
+            </ul>
+          </div>
+
+          <div class="rubric-block">
+            <h4>2. First 3 Diagnostic Checks (40 pts)</h4>
+            <ol>
+              <li><strong>Verify Payout Identity &amp; Alignment:</strong> Confirm the processor Payout ID, settlement date, payout currency/FX rate, and bank trace/UTR reference match the exact bank deposit (rule out batch cutoff timing or a split payout).</li>
+              <li><strong>Inspect Unitemized Batch Adjustments &amp; Transfer Fees (Without Guessing):</strong> Check the itemized balance transaction export for off-batch adjustments (e.g., dispute/chargeback fees, prior negative balance clawback, monthly/payout fee) and check whether a receiving or intermediary bank deducted a wire/transfer lifting fee.</li>
+              <li><strong>Escalate with Source Records:</strong> If still unexplained after line-item review, open a structured escalation to Settlement/Treasury Ops or the banking partner attaching the Payout ID, processor CSV/settlement summary, and the merchant's bank statement/trace reference.</li>
+            </ol>
+          </div>
+
+          <div class="rubric-block">
+            <h4>3. Two-Sentence Merchant Reply (30 pts)</h4>
+            <blockquote class="model-quote">
+              We have verified your payout calculation of $5,490.00 against the $5,440.00 bank deposit and confirmed a $50.00 variance on this batch. We are checking itemized settlement adjustments and transfer trace records with our settlement team, and we will follow up with a confirmed breakdown within 4 business hours.
+            </blockquote>
+          </div>
+
+          <div class="rubric-block">
+            <h4>What Hiring Managers Red-Flag Immediately</h4>
+            <ul>
+              <li><strong>Guessing root cause as fact:</strong> Saying "your bank definitely took a $50 wire fee" without trace evidence.</li>
+              <li><strong>Premature financial promises:</strong> Offering an immediate $50 refund or credit before verifying where the $50 sits.</li>
+              <li><strong>Alarmist wording:</strong> Writing "the $50 is lost" or "missing forever" instead of "unexplained variance under review".</li>
+              <li><strong>Wall-of-text replies:</strong> Sending 6+ sentences of internal jargon instead of a crisp 2-sentence status + ETA.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="full-pack" class="section pack-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Full $19 3-Case Payment Ops Interview Pack</h2>
+            <p class="section-desc">
+              Go beyond the warm-up drill with realistic multi-file datasets, JSON payloads, model write-ups, and hiring-manager scoring rubrics.
+            </p>
+          </div>
+        </div>
+
+        <div class="pack-grid">
+          <article class="pack-card">
+            <span class="pack-tag">Case 1 &middot; 2 Realistic CSVs</span>
+            <h3>Payout Reconciliation</h3>
+            <p>
+              Reconcile a multi-row Processor Payout Ledger CSV against a Bank Settlement Statement CSV with FX rounding, split batches, reserve holds, and an unexplained fee variance.
+            </p>
+          </article>
+
+          <article class="pack-card">
+            <span class="pack-tag">Case 2 &middot; Gateway JSON</span>
+            <h3>Refund Timing &amp; Auth Hold</h3>
+            <p>
+              Diagnose a customer double-charge escalation using raw Gateway JSON payloads: authorization holds vs. capture settlements, partial refunds, ARN tracking, and merchant comms.
+            </p>
+          </article>
+
+          <article class="pack-card">
+            <span class="pack-tag">Case 3 &middot; Evidence JSON</span>
+            <h3>Visa 10.4 Dispute &amp; CE 3.0</h3>
+            <p>
+              Audit a card-not-present Visa Reason Code 10.4 chargeback against Compelling Evidence 3.0 historical footprint JSON to decide representment eligibility and build the evidence brief.
+            </p>
+          </article>
+        </div>
+
+        <div class="pack-cta-box">
+          <div class="pack-cta-copy">
+            <h3>Get All 3 Full Cases + 1-Page Cheat Sheet + Hiring Manager Rubrics</h3>
+            <p>
+              Instant download (CSVs, JSONs, PDF/Markdown Cheat Sheet &amp; Rubrics). One-time $19 &mdash; no subscription.
+            </p>
+          </div>
+          <a id="buy-pack-cta" class="btn btn-cta" href="https://buy.polar.sh/polar_cl_jqntyy9mBo5K6HOIszFLUPA9zSsGlRq6ldaHR1VNzAK" target="_blank" rel="noopener noreferrer">
+            Get the Full 3-Case Pack &mdash; $19
+          </a>
+        </div>
+
+        <aside class="cross-sell" aria-label="Vela Recon free offline CSV reconciliation tool">
+          <div>
+            <h3>Want to practice CSV reconciliation locally?</h3>
+            <p>
+              Use <strong>Vela Recon</strong> &mdash; our free, 100% offline browser workbench for comparing bank settlements and processor payout CSVs with zero data leaving your device.
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="https://nhatminhdpl-sys.github.io/vela-recon/" target="_blank" rel="noopener noreferrer">
+            Open Free Vela Recon
+          </a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Vela Micro-Studio &middot; Payment Ops Interview Lab &middot; Zero Telemetry</span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#free-case">Free Case</a>
+        <a href="#full-pack">$19 Pack</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="mailto:nhatminh.dpl@gmail.com">nhatminh.dpl@gmail.com</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
