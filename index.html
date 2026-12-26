@@ -131,27 +131,11 @@
             <div class="input-row">
               <div class="field">
                 <label for="expected-payout">Expected Net Payout ($)</label>
-                <input
-                  id="expected-payout"
-                  name="expectedPayout"
-                  type="text"
-                  inputmode="decimal"
-                  class="mono-input"
-                  placeholder="e.g. 5490 or $5,490.00"
-                  autocomplete="off"
-                >
+                <input id="expected-payout" name="expectedPayout" type="text" inputmode="decimal" class="mono-input" placeholder="Enter USD amount" autocomplete="off">
               </div>
               <div class="field">
                 <label for="unexplained-gap">Unexplained Gap ($)</label>
-                <input
-                  id="unexplained-gap"
-                  name="unexplainedGap"
-                  type="text"
-                  inputmode="decimal"
-                  class="mono-input"
-                  placeholder="e.g. 50 or $50.00"
-                  autocomplete="off"
-                >
+                <input id="unexplained-gap" name="unexplainedGap" type="text" inputmode="decimal" class="mono-input" placeholder="Enter USD amount" autocomplete="off">
               </div>
             </div>
           </div>
@@ -164,33 +148,15 @@
             <div class="checks-stack">
               <div class="field">
                 <label for="check-1">Diagnostic Check #1</label>
-                <input
-                  id="check-1"
-                  name="check1"
-                  type="text"
-                  placeholder="e.g. Match payout ID, settlement date, and currency between processor report and bank statement..."
-                  autocomplete="off"
-                >
+                <input id="check-1" name="check1" type="text" placeholder="Check #1..." autocomplete="off">
               </div>
               <div class="field">
                 <label for="check-2">Diagnostic Check #2</label>
-                <input
-                  id="check-2"
-                  name="check2"
-                  type="text"
-                  placeholder="e.g. Check line-item batch adjustments, dispute/account fees, or intermediary bank transfer charges..."
-                  autocomplete="off"
-                >
+                <input id="check-2" name="check2" type="text" placeholder="Check #2..." autocomplete="off">
               </div>
               <div class="field">
                 <label for="check-3">Diagnostic Check #3</label>
-                <input
-                  id="check-3"
-                  name="check3"
-                  type="text"
-                  placeholder="e.g. Escalate to Settlement/Treasury Ops with payout ID, bank trace/UTR, and source statements..."
-                  autocomplete="off"
-                >
+                <input id="check-3" name="check3" type="text" placeholder="Check #3..." autocomplete="off">
               </div>
             </div>
           </div>
@@ -202,21 +168,16 @@
             </div>
             <div class="field">
               <label for="merchant-reply">Draft your first merchant response (aim for 2 sentences, max 3)</label>
-              <textarea
-                id="merchant-reply"
-                name="merchantReply"
-                rows="4"
-                placeholder="State what you verified and give a clear update ETA without promising an unverified refund..."
-              ></textarea>
+              <textarea id="merchant-reply" name="merchantReply" rows="4" placeholder="Write your 2-sentence merchant update here..."></textarea>
             </div>
             <div class="reply-meta">
-              <span>Tip: Confirm verified figures + give a concrete update ETA. Avoid alarmist or premature refund language.</span>
+              <span>Mechanical limit: aim for 2 sentences (max 3).</span>
               <span id="reply-counter" class="reply-counter" aria-live="polite">0 sentences &middot; 0 words</span>
             </div>
           </div>
 
           <div class="action-bar">
-            <button type="submit" id="score-btn" class="btn btn-primary">Score My Answer</button>
+            <button type="submit" id="score-btn" class="btn btn-primary">Check Math &amp; Review Against Rubric</button>
             <button type="button" id="reveal-btn" class="btn btn-secondary" aria-expanded="false" aria-controls="model-answer-panel">
               Reveal Official Model Answer &amp; Hiring Manager Rubric
             </button>
@@ -226,14 +187,13 @@
         <section id="results-panel" class="card results-panel hidden" aria-live="polite">
           <div class="score-header">
             <div>
-              <h3>Automated Rubric Evaluation</h3>
-              <p class="section-desc">Scored locally in your browser using exact minor-unit math and hiring-manager signals.</p>
+              <h3>Exact Math Check &amp; Hiring Manager Self-Review</h3>
+              <p class="section-desc">Payout math is verified deterministically in exact cents. Written checks and merchant replies use mechanical guardrails plus an honest rubric self-check.</p>
             </div>
-            <div class="score-badge">
-              <span id="score-value" class="score-number">0</span>
-              <span class="score-max">/ 100</span>
+            <div class="status-pills">
+              <span id="math-status-pill" class="verdict-pill verdict-warn">Math: Pending</span>
+              <span id="selfcheck-progress" class="selfcheck-progress" aria-live="polite">Self-Check: 0 / 5 ticked</span>
             </div>
-            <span id="verdict-pill" class="verdict-pill verdict-warn">Pending</span>
           </div>
 
           <div id="breakdown-grid" class="breakdown-grid"></div>
@@ -243,7 +203,7 @@
           <h3>Official Model Answer &amp; Hiring Manager Rubric</h3>
 
           <div class="rubric-block">
-            <h4>1. Exact Payout Reconciliation (30 pts)</h4>
+            <h4>1. Exact Payout Reconciliation</h4>
             <ul>
               <li><strong>Expected Net Payout:</strong> <code>$6,400.00 - $425.00 - $185.00 - $300.00 = $5,490.00</code></li>
               <li><strong>Bank Deposit Received:</strong> <code>$5,440.00</code></li>
@@ -252,7 +212,7 @@
           </div>
 
           <div class="rubric-block">
-            <h4>2. First 3 Diagnostic Checks (40 pts)</h4>
+            <h4>2. First 3 Diagnostic Checks</h4>
             <ol>
               <li><strong>Verify Payout Identity &amp; Alignment:</strong> Confirm the processor Payout ID, settlement date, payout currency/FX rate, and bank trace/UTR reference match the exact bank deposit (rule out batch cutoff timing or a split payout).</li>
               <li><strong>Inspect Unitemized Batch Adjustments &amp; Transfer Fees (Without Guessing):</strong> Check the itemized balance transaction export for off-batch adjustments (e.g., dispute/chargeback fees, prior negative balance clawback, monthly/payout fee) and check whether a receiving or intermediary bank deducted a wire/transfer lifting fee.</li>
@@ -261,7 +221,7 @@
           </div>
 
           <div class="rubric-block">
-            <h4>3. Two-Sentence Merchant Reply (30 pts)</h4>
+            <h4>3. Two-Sentence Merchant Reply</h4>
             <blockquote class="model-quote">
               We have verified your payout calculation of $5,490.00 against the $5,440.00 bank deposit and confirmed a $50.00 variance on this batch. We are checking itemized settlement adjustments and transfer trace records with our settlement team, and we will follow up with a confirmed breakdown within 4 business hours.
             </blockquote>
@@ -319,9 +279,9 @@
 
         <div class="pack-cta-box">
           <div class="pack-cta-copy">
-            <h3>Get All 3 Full Cases + 1-Page Cheat Sheet + Hiring Manager Rubrics</h3>
+            <h3>Get All 3 Full Cases + Print-Ready Cheat Sheet + Hiring Manager Rubrics</h3>
             <p>
-              Instant download (CSVs, JSONs, PDF/Markdown Cheat Sheet &amp; Rubrics). One-time $19 &mdash; no subscription.
+              Instant ZIP download: Markdown playbooks &amp; rubrics, synthetic CSV datasets, gateway/dispute JSON logs, print-ready Markdown cheat sheet, and a zero-dependency Node.js verification script. One-time $19 &mdash; no subscription.
             </p>
           </div>
           <a id="buy-pack-cta" class="btn btn-cta" href="https://buy.polar.sh/polar_cl_jqntyy9mBo5K6HOIszFLUPA9zSsGlRq6ldaHR1VNzAK" target="_blank" rel="noopener noreferrer">
