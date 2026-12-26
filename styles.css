@@ -842,3 +842,18 @@ a:hover {
     padding: 18px;
   }
 }
+
+
+.status-pills { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.selfcheck-progress { font-family: var(--font-mono); font-size: 13px; color: var(--text-soft); padding: 6px 12px; border-radius: 999px; background: var(--bg-input); border: 1px solid var(--border-strong); }
+.status-tag { display: inline-block; font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.04em; vertical-align: middle; }
+.status-tag-pass { background: rgba(16, 185, 129, 0.22); color: var(--pass); }
+.status-tag-warn { background: rgba(245, 158, 11, 0.22); color: var(--warn); }
+.status-tag-fail { background: rgba(239, 68, 68, 0.22); color: var(--fail); }
+.submitted-notes { margin-bottom: 12px; padding: 10px 12px; background: rgba(15, 23, 42, 0.65); border: 1px solid var(--border); border-radius: 6px; }
+.submitted-notes ol { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--text-soft); }
+.checklist-group { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.checklist-heading { margin: 0; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+.checklist-item { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 6px; background: rgba(17, 26, 46, 0.8); border: 1px solid var(--border); font-size: 13px; line-height: 1.45; color: var(--text-soft); cursor: pointer; }
+.checklist-item input[type="checkbox"] { margin-top: 3px; width: 15px; height: 15px; flex-shrink: 0; accent-color: var(--pass); cursor: pointer; }
+.checklist-item.is-checked { background: var(--pass-bg); border-color: rgba(16, 185, 129, 0.35); color: #d1fae5; }
